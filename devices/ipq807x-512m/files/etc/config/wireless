@@ -1,0 +1,48 @@
+# Complete wireless config for the Redmi AX6.
+# It inherits the same IPQ8071A/ath11k radio nodes from ipq8071-ax3600.dtsi;
+# the QCA9887 IoT radio is not enabled on this board.
+#
+# This customized build enables both APs by default:
+#   5 GHz:   SSID Xiaomi_7322_5G, WPA2 (psk2), passphrase 123456789
+#   2.4 GHz: SSID Xiaomi_7322,    WPA2 (psk2), passphrase 123456789
+# The PSK is public in this repo and in every image, so change it after the
+# first login before using the AP on an untrusted network. The radios and
+# their fixed paths are board-specific.
+
+config wifi-device 'radio0'
+	option type 'mac80211'
+	option path 'platform/soc@0/c000000.wifi'
+	option band '5g'
+	option channel '149'
+	option htmode 'HE80'
+	option cell_density '0'
+	option country 'CN'
+
+config wifi-iface 'default_radio0'
+	option device 'radio0'
+	option network 'lan'
+	option mode 'ap'
+	option disabled '0'
+	option ssid 'Xiaomi_7322_5G'
+	option encryption 'psk2'
+	option key '123456789'
+	option time_advertisement '2'
+
+config wifi-device 'radio1'
+	option type 'mac80211'
+	option path 'platform/soc@0/c000000.wifi+1'
+	option band '2g'
+	option channel '11'
+	option htmode 'HE20'
+	option cell_density '0'
+	option country 'US'
+
+config wifi-iface 'default_radio1'
+	option device 'radio1'
+	option network 'lan'
+	option mode 'ap'
+	option disabled '0'
+	option ssid 'Xiaomi_7322'
+	option encryption 'psk2'
+	option key '123456789'
+	option time_advertisement '2'

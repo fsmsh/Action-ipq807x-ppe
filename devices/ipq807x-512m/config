@@ -1,0 +1,18 @@
+#
+# Redmi AX6 only. It is the remaining 512 MB ipq807x group: this fork builds
+# only the Xiaomi AX3600 and Redmi AX6. AX3600 has its own device directory
+# (same SoC family plus the board-specific wireless overlay).
+#
+# Concatenated onto devices/common/config (and config.ppe-nss for that
+# flavour) by prepare-build.sh.
+#
+
+CONFIG_TARGET_qualcommax_ipq807x=y
+CONFIG_TARGET_MULTI_PROFILE=y
+CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+
+
+CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_redmi_ax6=y
+
+# Compressed swap in RAM, kept from the original ipq807x-512m group.
+CONFIG_PACKAGE_zram-swap=y

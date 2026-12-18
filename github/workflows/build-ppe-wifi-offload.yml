@@ -1,0 +1,54 @@
+name: Build ppe-wifi-offload
+
+# ppe-wifi-offload: Wi-Fi data path accelerated through the PPE, without NSS.
+# This customized fork builds only Xiaomi AX3600 and Redmi AX6.
+# The reusable build-flavour.yml does the actual work.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'devices/**'
+      - 'patches/**'
+      - 'scripts/prepare-build.sh'
+      - '.github/workflows/build-ppe-wifi-offload.yml'
+      - '.github/workflows/build-flavour.yml'
+  # Once a day, and only when the upstream commit moved since the latest
+  # release for this prefix.
+  schedule:
+    - cron: "0 1 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  ppe-wifi-offload:
+    uses: ./.github/workflows/build-flavour.yml
+    secrets: inherit
+    with:
+      upstream_repo: JuliusBairaktaris/openwrt-ppe-nss
+      upstream_ref: ppe-wifi-offload
+      # No nss_repo: this branch has no nss-wifi-drv and needs no nss feed.
+      # No config_fragment: devices/common/config is already the no-NSS config.
+      variant: ppe-wifi-offload
+      release_prefix: ppe-wifi-offload
+      title: OpenWrt ppe-wifi-offload
+      devices: '["xiaomi_ax3600", "ipq807x-512m"]'
+      # Keep the LuCI page for qca-ppe-qos. The branch itself carries
+      # qca-ppe-qos and its patched sqm-scripts; no ppe-nss feed patch applies.
+      feeds: |
+        src-git luci https://github.com/JuliusBairaktaris/luci.git;luci-app-ppe-qos
+      notes: |
+        Custom ppe-wifi-offload build for the Xiaomi AX3600 and Redmi AX6 only.
+        Pick the `...-<your device>-squashfs-sysupgrade.bin` asset and flash
+        it over an existing OpenWrt install. These are sysupgrade images only -
+        there is no factory image; install stock OpenWrt first if you are not
+        already running it.
+
+        This build has no NSS pilot: it uses the ppe-wifi-offload branch's
+        in-tree ath11k/mac80211 changes and the PPE for Wi-Fi offload, with
+        no nss-wifi-drv and no NSS firmware.
+
+        Default Wi-Fi is enabled: SSID `Openwrt`, password `123456789`.
+        Change the Wi-Fi password and the root password after the first boot.
+        The ppe-update updater is not bundled; update manually with sysupgrade.

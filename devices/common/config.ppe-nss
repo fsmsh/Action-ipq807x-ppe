@@ -1,0 +1,10 @@
+## ppe-nss only: nss-wifi-drv boots the NSS firmware and takes the ath11k
+## data path. This fragment is appended after the common config for the
+## ppe-nss workflow only. The ppe-wifi-offload branch has none of these
+## symbols: it keeps Wi-Fi on the host AQL path and offloads it through PPE.
+##
+## On by default in ppe-nss; off with:
+## uci set nss-wifi.general.offload=0; uci commit nss-wifi; reboot
+CONFIG_PACKAGE_kmod-nss-wifi-drv=y
+CONFIG_ATH11K_NSS_WIFI=y
+CONFIG_NSS_FIRMWARE_VERSION_12_5=y

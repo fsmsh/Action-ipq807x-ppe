@@ -48,6 +48,7 @@ jobs:
         mesh needs 11.4, the last line that accepts a mesh interface:
         `uci set nss-wifi.general.firmware=11.4; uci commit nss-wifi; reboot`.
 
-        Default Wi-Fi is enabled: SSID `Openwrt`, password `123456789`.
+        Default Wi-Fi is enabled: 5G SSID `Xiaomi_7322_5G`, 2.4G SSID
+        `Xiaomi_7322`, password `123456789`.
         Change the Wi-Fi password and the root password after the first boot.
         The ppe-update updater is not bundled; update manually with sysupgrade.

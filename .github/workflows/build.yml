@@ -5,20 +5,7 @@ name: Build ppe-nss
 # The reusable build-flavour.yml does the actual work.
 on:
   workflow_dispatch:
-  # Only what goes into an image: the site, prune and stats scripts do not.
-  push:
-    branches: [main]
-    paths:
-      - 'devices/**'
-      - 'patches/**'
-      - 'scripts/prepare-build.sh'
-      - '.github/workflows/build.yml'
-      - '.github/workflows/build-flavour.yml'
-  # Once a day, and only when a source moved: a build runs only when the
-  # upstream/NSS commits differ from the latest release for this prefix.
-  schedule:
-    - cron: "0 1 * * *"
-
+  
 permissions:
   contents: write
 

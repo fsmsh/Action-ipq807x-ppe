@@ -5,18 +5,6 @@ name: Build ppe-wifi-offload
 # The reusable build-flavour.yml does the actual work.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'devices/**'
-      - 'patches/**'
-      - 'scripts/prepare-build.sh'
-      - '.github/workflows/build-ppe-wifi-offload.yml'
-      - '.github/workflows/build-flavour.yml'
-  # Once a day, and only when the upstream commit moved since the latest
-  # release for this prefix.
-  schedule:
-    - cron: "0 1 * * *"
 
 permissions:
   contents: write

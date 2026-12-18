@@ -5,7 +5,7 @@ name: Build ppe-nss
 # The reusable build-flavour.yml does the actual work.
 on:
   workflow_dispatch:
-  
+
 permissions:
   contents: write
 
